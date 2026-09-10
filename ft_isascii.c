@@ -6,11 +6,13 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 20:43:56 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/08 19:20:30 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/10 19:27:59 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isalnum(int c)
+#include "libft.h"
+
+int	ft_isascii(int c)
 {
 	if (c >= 0 && c <= 127)
 	{

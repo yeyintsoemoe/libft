@@ -6,11 +6,13 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:42:14 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/10 17:46:27 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/10 20:39:26 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char	ft_toupper(char c)
+#include "libft.h"
+
+int	ft_toupper(int c)
 {
 	if (c >= 97 && c <= 122)
 	{
