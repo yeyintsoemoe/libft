@@ -6,14 +6,14 @@
 #    By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/10 20:48:44 by ymoe              #+#    #+#              #
-#    Updated: 2026/09/10 20:48:48 by ymoe             ###   ########.fr        #
+#    Updated: 2026/09/12 00:07:02 by ymoe             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libft.a
 
 CC = cc
-CFLAGS = -Wall -Werror -Wextra
+CFLAGS = -Wall -Wextra -Werror
 
 SRCS =	ft_isalnum.c \
 		ft_isalpha.c \
@@ -22,7 +22,8 @@ SRCS =	ft_isalnum.c \
 		ft_isprint.c \
 		ft_strlen.c \
 		ft_tolower.c \
-		ft_toupper.c
+		ft_toupper.c \
+		ft_atoi.c
 
 OBJS = $(SRCS:.c=.o)
 
