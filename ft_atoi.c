@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 19:03:59 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/12 00:07:36 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/13 14:46:11 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,5 +51,3 @@ int	ft_atoi(const char *str)
 	result = ft_convert(str, i);
 	return (result * sign);
 }
-
-
