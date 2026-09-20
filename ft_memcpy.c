@@ -6,13 +6,13 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:54:24 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/17 00:16:07 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/19 23:13:54 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memcpy(void *restrict dst, const void *restrict src, size_t n)
+void	*ft_memcpy(void *dst, const void *src, size_t n)
 {
 	const char	*src_ptr;
 	char		*dst_ptr;

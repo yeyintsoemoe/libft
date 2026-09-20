@@ -6,7 +6,7 @@
 #    By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/10 20:48:44 by ymoe              #+#    #+#              #
-#    Updated: 2026/09/19 01:18:28 by ymoe             ###   ########.fr        #
+#    Updated: 2026/09/20 22:32:25 by ymoe             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,17 @@ SRCS =	ft_isalnum.c \
 		ft_memcpy.c \
 		ft_memmove.c \
 		ft_memchr.c \
-		ft_memcmp.c
+		ft_memcmp.c \
+		ft_strchr.c \
+		ft_strrchr.c \
+		ft_strncmp.c \
+		ft_strlcpy.c \
+		ft_strlcat.c \
+		ft_strnstr.c \
+		ft_calloc.c \
+		ft_strdup.c \
+		ft_substr.c \
+		ft_strjoin.c
 
 OBJS = $(SRCS:.c=.o)
 
