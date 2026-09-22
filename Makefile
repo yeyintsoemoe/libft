@@ -6,7 +6,7 @@
 #    By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/10 20:48:44 by ymoe              #+#    #+#              #
-#    Updated: 2026/09/21 21:56:22 by ymoe             ###   ########.fr        #
+#    Updated: 2026/09/22 21:06:40 by ymoe             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,7 +40,8 @@ SRCS =	ft_isalnum.c \
 		ft_strdup.c \
 		ft_substr.c \
 		ft_strjoin.c \
-		ft_strtrim.c
+		ft_strtrim.c \
+		ft_split.c
 
 OBJS = $(SRCS:.c=.o)
 
