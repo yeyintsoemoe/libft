@@ -22,18 +22,22 @@ size_t	find_start(char const *s1, char const *set)
 	while (s1[i] != '\0')
 	{
 		j = 0;
-		printf("Outer\n");
+		// printf("Outer\n");
 		while (set[j] != '\0')
 		{
-			printf("Inner\n");
-			printf("\ts1: %c\n", s1[i]);
-			printf("\tset: %c\n", set[j]);
+			// printf("Inner\n");
+			// printf("\ts1: %c\n", s1[i]);
+			// printf("\tset: %c\n", set[j]);
 			if (s1[i] == set[j])
-				i++;
-			else
-				j++;
-		}=
+				break;
+			j++;
+		}
+		if (set[j] == '\0')
+			return (i);
+		i++;
 	}
+	if (i == ft_strlen(s1))
+		return (0);
 	return (i);
 }
 
@@ -41,21 +45,21 @@ size_t	find_end(char const *s1, char const *set)
 {
 	size_t	k;
 	size_t	l;
-	size_t	len;
 
-	k = 0;
+	k = ft_strlen(s1);
 	l = 0;
-	len = ft_strlen(s1);
-	while (k < len)
+	while (k > 0)
 	{
 		l = 0;
-		while (set[k] != '\0')
+		while (set[l] != '\0')
 		{
-			if (s1[-k] == set[l])
-				k++;
-			else
-				l++;
+			if (s1[k - 1] == set[l])
+				break;
+			l++;
 		}
+		if (set[l] == '\0')
+			return (k);
+		k--;
 	}
 	return (k);
 }
@@ -70,15 +74,15 @@ char	*ft_strtrim(char const *s1, char const *set)
 
 	a = 0;
 	start = find_start(s1, set);
-	printf("start: %zu\n", start);
 	end = find_end(s1, set);
-	printf("end: %zu\n", end);
-	space = end - start + 1;
-	printf("space: %zu\n", space);
+	if (start == end)
+		space = 0;
+	else
+		space = end - start + 1;
 	ptr = malloc((space * sizeof(char)) + 1);
 	if (ptr == NULL)
 		return (NULL);
-	while (a < space && start <= end)
+	while (a < space && start < end)
 	{
 		ptr[a] = s1[start];
 		a++;
