@@ -6,7 +6,7 @@
 #    By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/10 20:48:44 by ymoe              #+#    #+#              #
-#    Updated: 2026/09/24 17:40:31 by ymoe             ###   ########.fr        #
+#    Updated: 2026/09/24 21:38:14 by ymoe             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,8 +48,9 @@ SRCS =	ft_isalnum.c \
 		ft_putchar_fd.c \
 		ft_putstr_fd.c \
 		ft_putendl_fd.c \
-		ft_putnbr_fd.c 
-
+		ft_putnbr_fd.c \
+		ft_lstnew.c \
+		ft_lstadd_front.c
 
 OBJS = $(SRCS:.c=.o)
 
