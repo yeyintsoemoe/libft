@@ -22,14 +22,10 @@ size_t	find_start(char const *s1, char const *set)
 	while (s1[i] != '\0')
 	{
 		j = 0;
-		// printf("Outer\n");
 		while (set[j] != '\0')
 		{
-			// printf("Inner\n");
-			// printf("\ts1: %c\n", s1[i]);
-			// printf("\tset: %c\n", set[j]);
 			if (s1[i] == set[j])
-				break;
+				break ;
 			j++;
 		}
 		if (set[j] == '\0')
@@ -54,7 +50,7 @@ size_t	find_end(char const *s1, char const *set)
 		while (set[l] != '\0')
 		{
 			if (s1[k - 1] == set[l])
-				break;
+				break ;
 			l++;
 		}
 		if (set[l] == '\0')
@@ -91,5 +87,3 @@ char	*ft_strtrim(char const *s1, char const *set)
 	ptr[a] = '\0';
 	return (ptr);
 }
-
-
