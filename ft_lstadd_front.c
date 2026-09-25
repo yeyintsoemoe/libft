@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 21:37:00 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/24 21:45:00 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/25 00:29:03 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,6 @@
 
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
-	new->next = lst[0];
+	new->next = *lst;
+	*lst = new;
 }
