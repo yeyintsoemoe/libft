@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 20:41:47 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/25 22:45:47 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/27 16:31:20 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,24 @@
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
+	t_list	*new_node;
 	t_list	*new_list;
-	t_list	*prev_ptr;
-	t_list	*start_ptr;
 
-	new_list = ft_lstnew(f(lst->content));
-	start_ptr = new_list;
-	lst = lst->next;
+
+	if (lst == NULL)
+		return (NULL);
+	new_list = NULL;
+	new_node = NULL;
 	while (lst != NULL)
 	{
-		prev_ptr = new_list;
-		new_list = ft_lstnew(f(lst->content));
-		prev_ptr->next = new_list;
+		new_node = ft_lstnew(f(lst->content));
+		if (new_node == NULL)
+		{
+			ft_lstclear(&new_node, del);
+			return (NULL);
+		}
+		ft_lstadd_back(&new_list, new_node);
 		lst = lst->next;
 	}
-	new_list->next = NULL;
-	return (start_ptr);
+	return (new_list);
 }

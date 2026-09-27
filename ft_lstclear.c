@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 20:14:29 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/25 20:19:55 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/27 15:39:54 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,5 @@ void	ft_lstclear(t_list **lst, void (*del)(void*))
 		ptr = ptr->next;
 		free(prev_ptr);
 	}
-	(*lst)->next = NULL;
+	*lst = NULL;
 }
