@@ -6,13 +6,13 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/20 22:31:44 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/20 23:10:15 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/28 22:32:16 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*join(char const *s1, char const *s2, char *joined)
+static char	*join(char const *s1, char const *s2, char *joined)
 {
 	char const	*str1;
 	char const	*str2;
