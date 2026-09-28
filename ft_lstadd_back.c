@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 17:29:32 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/28 12:53:10 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/28 21:21:43 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	else if (*lst == NULL)
 	{
 		*lst = new;
-		(*lst)->next = NULL;
 	}
 	else
 	{
@@ -31,6 +30,5 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 			ptr = ptr->next;
 		}
 		ptr->next = new;
-		new->next = NULL;
 	}
 }
