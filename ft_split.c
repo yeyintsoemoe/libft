@@ -6,12 +6,11 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 18:42:34 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/23 20:25:29 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/28 16:21:44 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
 
 static size_t	word_counter(char const *s, char c)
 {
@@ -20,6 +19,8 @@ static size_t	word_counter(char const *s, char c)
 
 	i = 0;
 	count = 0;
+	if (!s)
+		return (0);
 	while (s[i] != '\0')
 	{
 		if (s[i] != c && (s[i + 1] == c || s[i + 1] == '\0'))

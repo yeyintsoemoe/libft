@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 20:41:47 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/27 16:31:20 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/28 14:43:09 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
 	t_list	*new_node;
 	t_list	*new_list;
-
 
 	if (lst == NULL)
 		return (NULL);

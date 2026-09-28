@@ -6,13 +6,13 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 19:03:59 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/13 14:46:11 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/28 15:42:50 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_convert(const char *str, int i)
+static int	ft_convert(const char *str, int i)
 {
 	int	digit;
 	int	value;
@@ -43,7 +43,7 @@ int	ft_atoi(const char *str)
 		i++;
 	while ((str[i] == '-' || str[i] == '+') && count == 0)
 	{
-		count ++;
+		count++;
 		if (str[i] == '-')
 			sign = -1;
 		i++;

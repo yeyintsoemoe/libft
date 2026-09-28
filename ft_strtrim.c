@@ -13,7 +13,7 @@
 #include "libft.h"
 #include <stdio.h>
 
-size_t	find_start(char const *s1, char const *set)
+static size_t	find_start(char const *s1, char const *set)
 {
 	size_t	i;
 	size_t	j;
@@ -37,7 +37,7 @@ size_t	find_start(char const *s1, char const *set)
 	return (i);
 }
 
-size_t	find_end(char const *s1, char const *set)
+static size_t	find_end(char const *s1, char const *set)
 {
 	size_t	k;
 	size_t	l;
@@ -74,8 +74,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	if (start == end)
 		space = 0;
 	else
-		space = end - start + 1;
-	ptr = malloc((space * sizeof(char)) + 1);
+		space = end - start;
+	ptr = malloc((space + 1) * sizeof(char));
 	if (ptr == NULL)
 		return (NULL);
 	while (a < space && start < end)

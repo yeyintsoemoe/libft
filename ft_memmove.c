@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 00:25:21 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/17 01:15:07 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/28 15:52:52 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,13 @@ void	*ft_memmove(void *dst, const void *src, size_t len)
 
 	s = src;
 	d = dst;
+	if (d == NULL && s == NULL)
+		return (NULL);
 	if (d < s)
 	{
 		while (len--)
 		{
-			*d = *s;
-			d++;
-			s++;
+			*d++ = *s++;
 		}
 	}
 	else

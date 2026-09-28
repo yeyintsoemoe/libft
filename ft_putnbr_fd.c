@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 16:34:51 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/24 16:40:20 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/28 15:26:17 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,19 @@
 
 void	ft_putnbr_fd(int n, int fd)
 {
-	char	*string;
-	int		i;
-
-	i = 0;
-	string = ft_itoa(n);
-	while (string[i] != '\0')
+	if (n == -2147483648)
 	{
-		write(fd, &string[i], 1);
-		i++;
+		ft_putstr_fd("-2147483648", fd);
+		return ;
 	}
+	if (n < 0)
+	{
+		ft_putchar_fd('-', fd);
+		n *= -1;
+	}
+	if (n > 9)
+	{
+		ft_putnbr_fd((n / 10), fd);
+	}
+	ft_putchar_fd((n % 10) + '0', fd);
 }
