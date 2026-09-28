@@ -6,89 +6,88 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 18:42:34 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/28 16:21:44 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/09/28 17:39:34 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static size_t	word_counter(char const *s, char c)
+static size_t	count_words(char const *s, char c)
 {
-	size_t	i;
-	size_t	count;
+	const char	*ptr;
+	size_t		i;
+	size_t		j;
 
 	i = 0;
-	count = 0;
-	if (!s)
-		return (0);
-	while (s[i] != '\0')
+	j = 0;
+	ptr = s;
+	while (ptr[i] != '\0')
 	{
-		if (s[i] != c && (s[i + 1] == c || s[i + 1] == '\0'))
-			count++;
+		if (ptr[i] != c && (ptr[i + 1] == c || ptr[i + 1] == '\0'))
+			j++;
 		i++;
 	}
-	return (count);
-}
-
-static size_t	skip_delim(char const *s, size_t j, char c)
-{
-	while (s[j] == c && s[j] != '\0')
-		j++;
 	return (j);
 }
 
-static size_t	word_len(char const *s, size_t j, char c)
+static char	*extract_word(const char *s, char c, int *index)
 {
-	size_t	len;
+	int		start;
+	int		len;
+	char	*word;
 
 	len = 0;
-	while (s[j + len] != c && s[j + len] != '\0')
-		len++;
-	return (len);
+	while (s[*index] == c)
+		(*index)++;
+	start = *index;
+	while (s[*index] != '\0' && s[*index] != c)
+		(*index)++;
+	len = *index - start;
+	word = malloc((len + 1) * sizeof(char));
+	if (!word)
+		return (NULL);
+	ft_memcpy(word, &s[start], len);
+	word[len] = '\0';
+	return (word);
 }
 
-static char	*extract_word(char const *s, size_t j, size_t len)
+static char	**fill_array(char **array, const char *s, char c, size_t word_count)
 {
-	char	*word;
-	size_t	cursor;
+	size_t	i;
+	int		index;
 
-	word = malloc((len + 1) * sizeof(char));
-	if (word == NULL)
-		return (NULL);
-	cursor = 0;
-	while (cursor < len)
+	i = 0;
+	index = 0;
+	while (i < word_count)
 	{
-		word[cursor] = s[j + cursor];
-		cursor++;
+		array[i] = extract_word(s, c, &index);
+		if (!array[i])
+		{
+			while (i > 0)
+			{
+				free(array[i - 1]);
+				i--;
+			}
+			free(array);
+			return (NULL);
+		}
+		i++;
 	}
-	word[cursor] = '\0';
-	return (word);
+	array[i] = NULL;
+	return (array);
 }
 
 char	**ft_split(char const *s, char c)
 {
-	size_t	i;
-	size_t	j;
-	size_t	words;
-	size_t	len;
+	size_t	count;
 	char	**array;
 
-	i = 0;
-	j = 0;
-	words = word_counter(s, c);
-	array = malloc((words + 1) * sizeof(char *));
-	if (array == NULL)
+	if (!s)
 		return (NULL);
-	while (i < words)
-	{
-		j = skip_delim(s, j, c);
-		len = word_len(s, j, c);
-		array[i] = extract_word(s, j, len);
-		if (array[i] == NULL)
-			return (NULL);
-		j += len;
-		i++;
-	}
-	array[i] = NULL;
+	count = count_words(s, c);
+	array = malloc((count + 1) * sizeof(char *));
+	if (!array)
+		return (NULL);
+	array = fill_array(array, s, c, count);
 	return (array);
 }
