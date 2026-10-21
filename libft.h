@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 19:27:14 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/26 18:17:09 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/10/21 20:10:00 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,8 @@
 # define LIBFT_H
 # include <stddef.h>
 # include <stdlib.h>
-# include <stdint.h>
 # include <unistd.h>
-
-# include <stdio.h>
-# include <limits.h>
+# include <stdint.h>
 
 typedef struct s_list
 {
