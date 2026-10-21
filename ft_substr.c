@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/20 17:38:35 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/28 13:39:32 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/10/21 19:00:35 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	size_t	count;
 	char	*ptr;
 
+	if (!s)
+		return (NULL);
 	count = verify(s, start, len);
 	ptr = malloc(count + 1);
 	if (!ptr)

@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 17:32:10 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/10 20:44:26 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/10/21 18:52:20 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,10 @@
 
 size_t	ft_strlen(const char *str)
 {
-	int	count;
+	size_t	count;
 
+	if (!str)
+		return (0);
 	count = 0;
 	while (str[count] != '\0')
 	{

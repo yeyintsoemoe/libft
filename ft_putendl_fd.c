@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 16:18:41 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/24 16:52:01 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/10/21 18:39:56 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	ft_putendl_fd(char *s, int fd)
 	int		i;
 	char	ter;
 
+	if (s == NULL || fd < 0)
+		return ;
 	ter = '\n';
 	i = 0;
 	while (s[i] != '\0')

@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 17:29:32 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/28 21:21:43 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/10/21 17:39:09 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,13 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 
 	if (lst == NULL || new == NULL)
 		return ;
-	else if (*lst == NULL)
+	if (*lst == NULL)
 	{
 		*lst = new;
+		return ;
 	}
-	else
-	{
-		ptr = *lst;
-		while (ptr->next != NULL)
-		{
-			ptr = ptr->next;
-		}
-		ptr->next = new;
-	}
+	ptr = *lst;
+	while (ptr->next != NULL)
+		ptr = ptr->next;
+	ptr->next = new;
 }

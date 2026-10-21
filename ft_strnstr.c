@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/20 13:21:27 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/20 15:49:04 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/10/21 18:55:00 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 	const char	*hay;
 	const char	*pin;
 
+	if (!haystack || !needle)
+		return (NULL);
 	i = 0;
 	hay = haystack;
 	pin = needle;

@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/19 11:48:03 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/19 11:55:01 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/10/21 18:55:18 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ char	*ft_strrchr(const char *s, int c)
 	unsigned char	a;
 	char			*last;
 
+	if (!s)
+		return (NULL);
 	str = s;
 	a = c;
 	last = NULL;

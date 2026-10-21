@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
 
 static size_t	find_start(char const *s1, char const *set)
 {
@@ -64,26 +63,18 @@ char	*ft_strtrim(char const *s1, char const *set)
 {
 	size_t	start;
 	size_t	end;
-	size_t	space;
-	size_t	a;
 	char	*ptr;
 
-	a = 0;
+	if (!s1 || !set)
+		return (NULL);
 	start = find_start(s1, set);
 	end = find_end(s1, set);
-	if (start == end)
-		space = 0;
-	else
-		space = end - start;
-	ptr = malloc((space + 1) * sizeof(char));
-	if (ptr == NULL)
+	if (start > end)
+		end = start;
+	ptr = malloc((end - start + 1) * sizeof(char));
+	if (!ptr)
 		return (NULL);
-	while (a < space && start < end)
-	{
-		ptr[a] = s1[start];
-		a++;
-		start++;
-	}
-	ptr[a] = '\0';
+	ptr = ft_memcpy(ptr, s1 + start, end - start);
+	ptr[end - start] = '\0';
 	return (ptr);
 }

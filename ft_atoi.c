@@ -6,7 +6,7 @@
 /*   By: ymoe <ymoe@student.42singapore.sg>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 19:03:59 by ymoe              #+#    #+#             */
-/*   Updated: 2026/09/28 15:42:50 by ymoe             ###   ########.fr       */
+/*   Updated: 2026/10/21 17:30:02 by ymoe             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,19 +31,18 @@ static int	ft_convert(const char *str, int i)
 int	ft_atoi(const char *str)
 {
 	int	i;
-	int	count;
 	int	sign;
 	int	result;
 
+	if (!str)
+		return (0);
 	i = 0;
-	count = 0;
 	sign = 1;
 	result = 0;
-	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
+	while (str[i] == ' ' || (str[i] >= '\t' && str[i] <= '\r'))
 		i++;
-	while ((str[i] == '-' || str[i] == '+') && count == 0)
+	if (str[i] == '-' || str[i] == '+')
 	{
-		count++;
 		if (str[i] == '-')
 			sign = -1;
 		i++;
